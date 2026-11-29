@@ -15,56 +15,54 @@ function _(tag) {
 let products = []
 const productList = $("#productList")
 
-let display = 0
+// let display = 0
+function productDisplay(product) {
+    const productBox = _('article')
+    productBox.classList.add('box')
 
-for (let product of products) {
-    if (display < 20) {
-        const productBox = _('article')
-        productBox.classList.add('box')
+    const img = _('img')
+    img.setAttribute('src', product.thumbnail)
+    img.setAttribute('alt', product.title)
+    img.classList.add('thumbnail')
 
-        const img = _('img')
-        img.setAttribute('src', product.thumbnail)
-        img.setAttribute('alt', product.title)
-        img.classList.add('thumbnail')
+    const title = _('a')
+    title.setAttribute('href', '#singleProduct')
+    title.classList.add('productTitle')
+    title.textContent = product.title;
 
-        const title = _('a')
-        title.setAttribute('href', '#singleProduct')
-        title.classList.add('productTitle')
-        title.textContent = product.title;
+    const price = _('p')
+    price.classList.add('productPrice')
+    price.textContent = '$' + product.price.toFixed(2)
 
-        const price = _('p')
-        price.classList.add('productPrice')
-        price.textContent = '$' + product.price.toFixed(2)
+    const btn = _('button')
+    btn.classList.add('btn')
+    btn.textContent = '+'
 
-        const btn = _('button')
-        btn.classList.add('btn')
-        btn.textContent = '+'
+    btn.addEventListener('click', () => {
+        addToCart(product.id, 1)
+    })
 
-        btn.addEventListener('click', () => {
-            addToCart(product.id, 1)
-        })
+    img.addEventListener('click', (event) => {
+        event.preventDefault()
+        showProduct(product.id)
+    })
 
-        img.addEventListener('click', (event) => {
-            event.preventDefault()
-            showProduct(product.id)
-        })
+    title.addEventListener("click", (event) => {
+        event.preventDefault()
+        showProduct(product.id)
+    })
 
-        title.addEventListener("click", (event) => {
-            event.preventDefault()
-            showProduct(product.id)
-        })
+    productBox.appendChild(img)
+    productBox.appendChild(title)
+    productBox.appendChild(price)
+    productBox.appendChild(btn)
+    productList.appendChild(productBox)
 
-        productBox.appendChild(img)
-        productBox.appendChild(title)
-        productBox.appendChild(price)
-        productBox.appendChild(btn)
-        productList.appendChild(productBox)
-
-        display += 1
-
-    }
+    // display += 1
+    return productBox
 
 }
+
 
 // cart
 let cart = [] = JSON.parse(localStorage.getItem("cart")) || [] // lab 10
@@ -459,6 +457,134 @@ function checkOut() {
 $("#checkoutBtn").addEventListener("click", checkOut)
 
 $("#shippingChoices").addEventListener("input", showCart)
+
+// browse filters
+const nameFilter = $("#nameFilter")
+const categoryFilter = $("#categoryFilter")
+const ratingSelect = $("#ratingSelect")
+const priceOVer = $("#priceOver")
+const priceUnder = $("priceUnder")
+const sortBy = $("#sortBy")
+const resultCount = $("#resultCount")
+const noResults = $("#noResults")
+const clearResults = $("#clearFilter")
+const filter = $("#filter")
+const nameTitle = $("#nameTitle") // accordian - lab 9a (allows us to click a title to open / close its body)
+const nameMain = $("#nameMain")
+const categoryTitle = $("#categoryTitle")
+const categoryMain = $("#ratingTitle")
+const ratingTitle = $("#ratingMain")
+const priceTitle = $("#priceTitle")
+const priceMain = $("#priceMain")
+
+nameTitle.addEventListener("click", () => { // lab 9 and 10 - none = hidden and block = visble 
+    if (nameMain.style.display === "none") {
+        nameMain.style.display = "block"
+    } else {
+        nameMain.style.display = "none"
+    }
+})
+
+categoryTitle.addEventListener("click", () => {
+    if (categoryMain.style.display === "none") {
+        categoryMain.style.display = "block"
+    } else {
+        categoryMain.style.display = "none"
+    }
+})
+
+ratingTitle.addEventListener("click", () => {
+    if (ratingMain.style.display === "none") {
+        ratingMain.style.display = "block"
+    } else {
+        ratingMain.style.display = "none"
+    }
+})
+
+priceTitle.addEventListener("click", () => {
+    if (priceMain.style.display === "none") {
+        priceMain.style.display = "block"
+    } else {
+        priceMain.style.display = "none"
+    }
+})
+
+function categoryList() { // checkboxes 
+    const categories = []
+
+    for (let product of products) {
+        if (!categories.includes(product.category)) {
+            categories.push(product.category)
+        }
+    }
+
+    categorySelect.textContent = ""
+
+    const allOption = document.createElement("option")
+    allOption.setAttribute("value", "")
+    allOption.textContent = "All categories"
+    categorySelect.appendChild(allOption)
+
+    for (let category of categories) {
+        const option = document.createElement("option")
+        option.setAttribute("value", category)
+        option.textContent = category
+        categorySelect.appendChild(option)
+    }
+}
+// comparisons 
+function getName(a, b) {
+    if (a.tile < b.title) {
+        return -1
+    } else {
+        return 1
+    }
+}
+
+function getPrice(a, b) {
+    return a.price - b.price
+}
+
+function getCategory(a, b) {
+    if (a.category < b.category) {
+        return -1
+    } else {
+        return 1
+    }
+}
+
+function showbrowseSection() { // need to filter, sorts the list in the browse section
+    const typedText = nameFilter.value
+    const searchText = typedText.toLowerCase()
+
+    let list = []
+
+    for (let product of products) {
+        const title = product.title.toLowerCase()
+
+        if (title.includes(searchText)) {
+            list.push(product)
+        }
+    }
+
+    if (categorySelect.value !== "") {
+        list = list.filter(p => p.category === categorySelect.value)
+    }
+    if (ratingSelect.value !== "0") {
+        list = list.filter(p => p.rating >= ratingSelect.value)
+    }
+    if (priceOVer.value !== "") {
+        list = list.filter(p => p.price > priceOVer.value)
+    }
+
+    if (priceUnder.value != "") {
+        list = list.filter(p => p.price < priceUnder.valiue)
+    }
+
+
+
+}
+
 
 const url = "https://dummyjson.com/products?limit=100"
 

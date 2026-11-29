@@ -57,20 +57,21 @@
                     <h2>Department</h2>
 
                     <div class="filterGroup">
-                        <div class="filterTitle">Name</div>
-                        <div class="filterMain">
+                        <div class="filterTitle" id="nameTitle">Name</div>
+                        <div class="filterMain" id="nameMain">
                             <input type="text" id="nameFilter" placeholder="What Are You Looking For..?">
                         </div>
                     </div>
 
                     <div class="filterGroup">
-                        <div class="filterTitle">Category</div>
+                        <div class="filterTitle" id="categoryTitle">Category</div>
                         <div class="filterMain" id="categoryFilter"></div>
+                        <select id="categorySelect"></select>
                     </div>
 
                     <div class="filterGroup">
-                        <div class="filterTitle">Rating</div>
-                        <div class="filterMain" id="ratingFilter">
+                        <div class="filterTitle" id="ratingTitle">Rating</div>
+                        <div class="filterMain" id="ratingMain">
                             <select id="ratingSelect">
                                 <option value="0">All Rating</option>
                                 <option value="4">Excellent</option>
@@ -82,8 +83,8 @@
                     </div>
 
                     <div class="filterGroup">
-                        <div class="filterTitle">Price</div>
-                        <div class="filterMain">
+                        <div class="filterTitle" id="priceTitle">Price</div>
+                        <div class="filterMain" id="priceMain">
                             <label>Over $ <input type="number" id="priceOver"></label>
                             <label>Under $ <input type="number" id="priceUnder"></label>
                         </div>
@@ -94,8 +95,8 @@
                     <div id="resultsBar">
                         <p id="resultCount"></p>
                         <button type="button" id="clearFilter">X Clear All</button>
-                        <label for="SortBy">
-                            <select id="SortBy">
+                        <label for="sortBy">
+                            <select id="sortBy">
                                 <option value="name">Name (A-Z)</option>
                                 <option value="price">Price</option>
                                 <option value="category">Category</option>
