@@ -458,12 +458,22 @@ $("#checkoutBtn").addEventListener("click", checkOut)
 
 $("#shippingChoices").addEventListener("input", showCart)
 
+function addFromProductPage() {
+    const typedQuality = $("#quantity").value
+    const quantity = typedQuality * 1
+
+    if (quantity >= 1) {
+        addToCart(currentProductId, quantity)
+    }
+}
+
+$("#addToCartBtn").addEventListener("click", addFromProductPage)
 // browse filters
 const nameFilter = $("#nameFilter")
-const categoryFilter = $("#categoryFilter")
+const categorySelect = $("#categorySelect")
 const ratingSelect = $("#ratingSelect")
-const priceOVer = $("#priceOver")
-const priceUnder = $("priceUnder")
+const priceOver = $("#priceOver")
+const priceUnder = $("#priceUnder")
 const sortBy = $("#sortBy")
 const resultCount = $("#resultCount")
 const noResults = $("#noResults")
@@ -472,8 +482,9 @@ const filter = $("#filter")
 const nameTitle = $("#nameTitle") // accordian - lab 9a (allows us to click a title to open / close its body)
 const nameMain = $("#nameMain")
 const categoryTitle = $("#categoryTitle")
-const categoryMain = $("#ratingTitle")
-const ratingTitle = $("#ratingMain")
+const categoryMain = $("#categoryFilter")
+const ratingMain = $("#ratingMain")
+const ratingTitle = $("#ratingTitle")
 const priceTitle = $("#priceTitle")
 const priceMain = $("#priceMain")
 
@@ -509,7 +520,7 @@ priceTitle.addEventListener("click", () => {
     }
 })
 
-function categoryList() { // checkboxes 
+function categoryList() { // drop down 
     const categories = []
 
     for (let product of products) {
@@ -534,7 +545,7 @@ function categoryList() { // checkboxes
 }
 // comparisons 
 function getName(a, b) {
-    if (a.tile < b.title) {
+    if (a.title < b.title) {
         return -1
     } else {
         return 1
@@ -573,17 +584,51 @@ function showbrowseSection() { // need to filter, sorts the list in the browse s
     if (ratingSelect.value !== "0") {
         list = list.filter(p => p.rating >= ratingSelect.value)
     }
-    if (priceOVer.value !== "") {
-        list = list.filter(p => p.price > priceOVer.value)
+    if (priceOver.value !== "") {
+        list = list.filter(p => p.price > priceOver.value)
     }
 
-    if (priceUnder.value != "") {
-        list = list.filter(p => p.price < priceUnder.valiue)
+    if (priceUnder.value !== "") {
+        list = list.filter(p => p.price < priceUnder.value)
     }
 
+    if (sortBy.value === "price") {
+        list.sort(getPrice)
+    } else if (sortBy.value === "category") {
+        list.sort(getCategory)
+    } else {
+        list.sort(getName)
+    }
 
+    const boxes = list.map(p => productDisplay(p))
+    productList.textContent = ""
+    for (let box of boxes) {
+        productList.appendChild(box)
+    }
+
+    resultCount.textContent = list.length + " products found"
+
+    if (list.length === 0) {
+        noResults.classList.remove("hide")
+    } else {
+        noResults.classList.add("hide")
+    }
 
 }
+
+function clearAll() {
+    priceOver.value = ""
+    priceUnder.value = ""
+    ratingSelect.value = "0"
+    categorySelect.value = ""
+    nameFilter.value = ""
+
+    showbrowseSection()
+}
+
+filter.addEventListener("input", showbrowseSection)
+sortBy.addEventListener("input", showbrowseSection)
+clearResults.addEventListener("click", clearAll)
 
 
 const url = "https://dummyjson.com/products?limit=100"
@@ -602,6 +647,8 @@ async function getData() {
         }
 
         showFeatured() // get data has to finish before this function so when the data is ready
+        showbrowseSection()
+        categoryList()
     } catch (err) {
         // handle error
         console.error(err)
