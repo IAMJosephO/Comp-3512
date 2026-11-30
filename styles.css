@@ -228,6 +228,92 @@ footer {
     color: #fff;
 }
 
+#sortBy {
+    padding: 8px;
+    font-family: inherit;
+}
+
+#noResults {
+    padding: 40px;
+    text-align: center;
+    color: #666;
+}
+
+#breadcrumb {
+    margin: 0 0 16px 0;
+    font-size: 14px;
+    color: #666;
+}
+
+#detailImageBox {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f6f6f6;
+}
+
+#detailTitle {
+    margin: 0 0 8px 0;
+    font-sze: 30px;
+}
+
+#detailSku {
+    color: #666;
+}
+
+.tagItem {
+    display: inline-block;
+    margin: 0 6px 6px 0;
+    padding: 4px 12px;
+    background: #e5e5e5;
+    border-radius: 12px;
+    font-size: 13px;
+}
+
+#detailStock {
+    font-weight: bold;
+}
+
+#addCart {
+    margin-top: 20px;
+}
+
+#addCart label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#quanitity {
+    width: 60px;
+    padding: 10px;
+    text-align: center;
+    font-size: 16px;
+}
+
+#addToCartBtn {
+    padding: 12px 26px;
+    background: #d71920;
+    color: #fff;
+    border: none;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+#addToCartBtn:hover {
+    background: #a8141a;
+}
+
+#specificTab,
+#reviewTab {
+    margin-top: 30px;
+    padding: 12px 22px;
+    background: none;
+    border: none;
+    border-bottom: 3px solid;
+    font-size: 16px;
+}
+
 
 
 #productList {
